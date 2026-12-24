@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import URDFLoader from '../vendor/urdf/URDFLoader.js';
+import { studio, fit } from '../shared/look.js';
 import { landmarksToJoints, GESTURES, JOINTS } from './mapping.js';
 
-const INK = 0x1F1C18, BODY = 0xDCD3C3;
 const MP_VER = '0.10.14';
 const MP_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
@@ -23,8 +23,12 @@ export async function mountHand(root) {
   stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 5);
-  scene.add(new THREE.HemisphereLight(0xfff8ec, 0xb9ad98, 2.3));
-  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-0.4, 0.6, -1); scene.add(key);
+  studio(renderer, scene);
+  renderer.shadowMap.enabled = true;
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-0.35, 0.5, -0.6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -0.0008; key.shadow.normalBias = 0.0015;
+  Object.assign(key.shadow.camera, { left: -.18, right: .18, top: .18, bottom: -.18, near: .1, far: 2 });
+  scene.add(key);
 
   const manager = new THREE.LoadingManager();
   const meshesDone = new Promise(r => { manager.onLoad = r; });
@@ -34,17 +38,16 @@ export async function mountHand(root) {
   scene.add(robot);
   await meshesDone;
 
-  const bodyMat = new THREE.MeshStandardMaterial({ color: BODY, roughness: .7, metalness: .05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  const edgeMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: .5 });
-  robot.traverse(o => { if (o.isMesh) { o.material = bodyMat; o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 35), edgeMat)); } });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd3d6d8, roughness: .55, metalness: .25, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x17181a, transparent: true, opacity: .5 });
+  robot.traverse(o => { if (o.isMesh) { o.material = bodyMat; o.castShadow = o.receiveShadow = true; o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 35), edgeMat)); } });
 
   // centre the open hand; fingers curl towards −z, so look from −z (palm towards the visitor)
   const box = new THREE.Box3().setFromObject(robot), c = box.getCenter(new THREE.Vector3());
   robot.position.sub(c);
-  camera.position.set(0.06, 0.03, -0.42);
+  camera.position.set(0.07, 0.05, -0.53);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0, 0); controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 0.22; controls.maxDistance = 0.8;
+  controls.target.set(0, 0.012, 0); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; // the wheel scrolls the page
 
   // ---------- joint targets ----------
   const cur = Object.fromEntries(JOINTS.map(j => [j, 0]));
@@ -56,7 +59,7 @@ export async function mountHand(root) {
   const setGesture = (g) => { target = { ...GESTURES[g] }; gestureBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g)); };
   gestureBar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     if (mode === 'camera') stopCam();
-    mode = 'manual'; setGesture(b.dataset.g); status.textContent = `${b.textContent} · 16 joints`;
+    mode = 'manual'; setGesture(b.dataset.g); status.textContent = `${b.textContent}: 16 joints moving.`;
   }));
 
   // ---------- webcam mirror ----------
@@ -96,12 +99,12 @@ export async function mountHand(root) {
     lastVideoTime = video.currentTime;
     const res = landmarker.detectForVideo(video, now);
     const L = res.worldLandmarks?.[0] || res.landmarks?.[0];
-    if (L) { target = landmarksToJoints(L); status.textContent = 'Tracking · your hand drives all 16 joints'; }
+    if (L) { target = landmarksToJoints(L); status.textContent = 'Tracking. Your hand drives all 16 joints.'; }
     else status.textContent = 'No hand in view.';
   }
 
   // ---------- loop ----------
-  const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const resize = () => fit(renderer, camera, stage);
   new ResizeObserver(resize).observe(stage); resize();
   let visible = true; new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
   let last = performance.now();
