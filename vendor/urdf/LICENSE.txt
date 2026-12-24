@@ -1,0 +1,1 @@
+urdf-loader by Garrett Johnson (gkjohnson), Apache-2.0 — https://github.com/gkjohnson/urdf-loaders

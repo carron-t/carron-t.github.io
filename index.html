@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tristan Carron · Robotics and mechanical design</title>
+<meta name="description" content="Tristan Carron, EPFL mechanical engineering MSc student and polymechanic. Robot arms, a humanoid and a 16-DoF hand, from CAD to a machine that moves. Available for a robotics internship, 5 July to 5 September 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tristan Carron · Robotics and mechanical design">
+<meta property="og:description" content="Robot arms, a humanoid and a 16-DoF hand, from CAD to a machine that moves.">
+<meta property="og:url" content="https://carron-t.github.io/">
+<meta property="og:image" content="https://carron-t.github.io/og.jpg">
+<link rel="canonical" href="https://carron-t.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9E1D3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --paper:#E9E1D3; --paper-2:#DFD5C3; --ink:#1F1C18; --graphite:#5E574D; --rule:#BFB3A0; --blued:#2D4A86;
+  --serif:'Bodoni Moda',Didot,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blued);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:20}
+.skip:focus{left:8px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:rgba(233,225,211,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.top.scrolled{border-bottom-color:var(--rule)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.mark{font-family:var(--serif);font-size:20px;font-weight:500;text-decoration:none}
+nav{display:flex;align-items:center;gap:28px;font-size:15px}
+nav a{color:var(--graphite);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--sans);text-decoration:none;padding:10px 16px;border:1px solid var(--ink);border-radius:2px;color:var(--ink);background:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--blued);border-color:var(--blued)}
+nav .btn{padding:8px 14px;color:var(--ink)}
+nav .btn:hover{color:var(--paper)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+.hero>*{min-width:0}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin-bottom:34px}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--blued);box-shadow:0 0 0 4px rgba(45,74,134,.15)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(64px,9.6vw,144px);line-height:.86;letter-spacing:-.02em}
+.hero h1 span{display:block;font-style:italic;font-weight:400;padding-left:.55em}
+.lede{margin-top:32px;max-width:38ch;font-size:19px;color:var(--graphite)}
+.actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:30px}
+.actions a.mail{font-size:16px;text-decoration:none;border-bottom:1px solid var(--rule)}
+.actions a.mail:hover{border-color:var(--blued);color:var(--blued)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 32px;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--graphite)}
+.facts b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ink)}
+
+/* 3D arm */
+.ax6-stage{aspect-ratio:1/1;position:relative;touch-action:none}
+.ax6-stage canvas{width:100%!important;height:100%!important;display:block}
+.ax6-fallback,.hand-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--graphite);font-size:14px;padding:20px;text-align:center}
+.ax6.ready .ax6-fallback,.hand3d.ready .hand-fallback{display:none}
+.ax6 figcaption,.hand3d figcaption{border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--graphite);display:grid;gap:8px}
+.ax6-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ax6-read{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.ax6-read span{white-space:nowrap}
+.ax6-read b{font-weight:500;color:var(--blued)}
+.ax6 button,.hand3d button{font:inherit;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2px;padding:3px 10px;cursor:pointer}
+.ax6 button{margin-left:6px}
+.ax6-paths button:first-child{margin-left:0}
+.hand3d .hand-gestures button{margin-right:6px}
+.ax6 button:hover,.hand3d button:hover{border-color:var(--ink)}
+.ax6 button[aria-pressed="true"],.hand3d button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ax6-status,.hand-status{min-height:1.4em;color:var(--ink)}
+.hint{font-size:12px}
+
+/* section heads */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:88px 0 0}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1}
+.sec-head p{color:var(--graphite);max-width:44ch;font-size:15px}
+
+/* projects */
+.project{display:grid;grid-template-columns:5fr 7fr;gap:56px;padding:56px 0 88px;border-bottom:1px solid var(--rule)}
+.project>*{min-width:0}
+.project.flip{grid-template-columns:7fr 5fr}
+.project.flip .text{order:2}
+.kicker{font-size:14px;color:var(--graphite);margin-bottom:14px}
+.project h3.title{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,68px);line-height:.95;letter-spacing:-.01em;margin-bottom:22px}
+.project .summary{max-width:42ch;color:#3b362f}
+dl.specs{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-top:1px solid var(--rule)}
+dl.specs div{padding:12px 0;border-bottom:1px solid var(--rule)}
+dl.specs div:nth-child(odd){padding-right:18px}
+dt{font-size:13px;color:var(--graphite)}
+dd{font-family:var(--serif);font-size:24px;line-height:1.15;font-variant-numeric:lining-nums}
+details{margin-top:30px;border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:500;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--serif);font-size:26px;line-height:.8;color:var(--blued)}
+details[open] summary::after{content:'–'}
+.case{display:grid;gap:20px;padding:6px 0 10px}
+.case h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;margin-bottom:4px}
+.case p{max-width:60ch;color:#3b362f}
+.case ul{max-width:60ch;color:#3b362f;padding-left:1.1em}
+.case li{margin:3px 0}
+.case video{width:100%;max-width:360px;display:block;margin-top:12px}
+.clip video{width:100%;display:block;background:var(--paper-2);aspect-ratio:16/9;object-fit:cover}
+figcaption.cap{font-size:13px;color:var(--graphite);padding-top:8px}
+.asm{margin-top:28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:18px;align-items:end}
+.asm img{width:100%;display:block}
+#mina .clip video{aspect-ratio:576/632;max-height:640px;width:auto;max-width:100%}
+#hand .clip video{aspect-ratio:6/5}
+.hand-stage{aspect-ratio:1/1;position:relative;background:var(--paper-2);touch-action:none}
+.hand-stage canvas{width:100%!important;height:100%!important;display:block}
+.hand-stage video{position:absolute;right:12px;bottom:12px;width:28%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border:1px solid var(--ink);display:none;background:var(--ink)}
+.hand3d.cam-on video{display:block}
+.hand-cam{border-color:var(--blued)!important;color:var(--blued)!important}
+.hand-cam[aria-pressed="true"]{background:var(--blued)!important;color:var(--paper)!important}
+
+/* path */
+.path{display:grid;grid-template-columns:7fr 5fr;gap:56px;padding:40px 0 88px;border-bottom:1px solid var(--rule)}
+.path>*{min-width:0}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:8.5em 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
+.timeline li:last-child{border-bottom:1px solid var(--rule)}
+.timeline time{font-family:var(--serif);font-size:18px;font-variant-numeric:lining-nums tabular-nums}
+.timeline b{display:block;font-weight:500}
+.timeline span{display:block;color:var(--graphite);font-size:15px}
+.kit{display:grid;gap:22px}
+.kit h3{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:4px}
+.kit p{color:var(--graphite);font-size:15px}
+
+/* also built */
+.minor{padding:40px 0 88px;border-bottom:1px solid var(--rule)}
+.steam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px;align-items:start;margin-bottom:44px}
+.steam video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--paper-2)}
+.steam h3{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:8px}
+.steam p{max-width:52ch;color:#3b362f;margin-bottom:22px}
+.steam img{width:100%;display:block;border:1px solid var(--rule)}
+.minor ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.minor li{padding:18px 0;border-top:1px solid var(--rule)}
+.minor li b{font-family:var(--serif);font-weight:500;font-size:22px;display:block}
+.minor li span{color:var(--graphite);font-size:15px}
+.minor li b a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.minor li b a:hover{border-color:var(--blued);color:var(--blued)}
+.ext::after{content:"↗";font-family:var(--sans);font-size:.6em;margin-left:.3em;vertical-align:.4em;color:var(--blued)}
+
+/* contact */
+.contact{padding:96px 0 72px}
+.contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.01em;max-width:12ch}
+.contact .big{display:inline-block;margin-top:36px;font-family:var(--serif);font-size:clamp(24px,3.2vw,40px);text-decoration:none;border-bottom:1px solid var(--ink)}
+.contact .big:hover{color:var(--blued);border-color:var(--blued)}
+.contact .actions{margin-top:28px}
+.contact .avail{display:flex;margin:28px 0 0}
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:13px;color:var(--graphite);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .wrap{padding:0 22px}
+  nav{gap:16px}
+  nav a.hide-s{display:none}
+  .hero,.project,.project.flip,.path{grid-template-columns:1fr;gap:34px}
+  .project.flip .text{order:0}
+  .hero{padding-top:36px}
+  .facts{grid-template-columns:1fr 1fr}
+  .ax6-read{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ax6-stage canvas,.hand-stage canvas{touch-action:pan-y!important}
+  .asm,.steam{grid-template-columns:1fr}
+  .steam video{max-width:280px}
+  .minor ul{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:2px}
+  .sec-head{flex-direction:column;padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">Tristan Carron</a>
+    <nav aria-label="Main">
+      <a href="#work" class="hide-s">Work</a>
+      <a href="#path" class="hide-s">Path</a>
+      <a href="#contact" class="hide-s">Contact</a>
+      <a class="btn" href="cv/Tristan-Carron-CV.pdf" download>CV (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <p class="avail"><i aria-hidden="true"></i>Available for a robotics internship · 5 July – 5 September 2027</p>
+      <h1>Tristan <span>Carron</span></h1>
+      <p class="lede">I take robots from CAD to a machine that moves. MSc Mechanical Engineering student at EPFL, polymechanic by training, and project lead of MINA, the EPFL AI Team's humanoid.</p>
+      <div class="actions">
+        <a class="btn solid" href="cv/Tristan-Carron-CV.pdf" download>Download CV</a>
+        <a class="mail" href="mailto:tristan.carron@epfl.ch">tristan.carron@epfl.ch</a>
+      </div>
+      <div class="facts">
+        <div><b>EPFL</b>MSc Mechanical Eng.</div>
+        <div><b>CFC</b>Polymechanic</div>
+        <div><b>FR · EN · DE</b>Languages</div>
+      </div>
+    </div>
+    <figure class="ax6" id="ax6" aria-label="Interactive 3D model of the Open AX-6 robot arm">
+      <div class="ax6-stage"><p class="ax6-fallback">Loading the Open AX-6 model…</p></div>
+      <figcaption>
+        <div class="ax6-row"><span>Open AX-6 · paths I taught the real arm by hand</span><span class="ax6-paths" role="group" aria-label="Taught paths"></span></div>
+        <div class="ax6-read" aria-live="off"></div>
+        <div class="ax6-row"><p class="ax6-status" aria-live="polite"></p><span><button type="button" class="ax6-speed" aria-pressed="false">Play 3× faster</button><button type="button" class="ax6-home">Home</button></span></div>
+        <p class="hint">Drag to orbit. Grab a link to turn its joint.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <main id="work">
+    <div class="sec-head"><h2>Selected work</h2><p>Three robots I designed or built, each with the real machine on video. Open a project to read how it came together.</p></div>
+
+    <!-- OPEN AX-6 -->
+    <article class="project" id="openax6">
+      <div class="text">
+        <div class="kicker">REHAssist lab, EPFL · spring 2026 · mechanical lead, team of 3</div>
+        <h3 class="title">Open AX-6</h3>
+        <p class="summary">An open-source 6-DoF arm built for low inertia and high torque density. I owned the mechanics end to end: CAD, drawings, BOM, ordering, assembly, wiring, URDF and tests.</p>
+        <dl class="specs">
+          <div><dt>Design payload / mass</dt><dd>2.2 / 8 kg</dd></div>
+          <div><dt>Reach</dt><dd>600–800 mm</dd></div>
+          <div><dt>Elbow deflection, FEM</dt><dd>&lt; 0.032 mm</dd></div>
+          <div><dt>Drives</dt><dd>Quasi-direct</dd></div>
+        </dl>
+        <details>
+          <summary>Read the case study</summary>
+          <div class="case">
+            <div><h4>The brief</h4><p>The REHAssist lab wanted a lightweight arm with low inertia and high torque density: about 600 mm of reach for a 2 kg payload, carbon-fibre tubes, and as little mass as possible far from the base.</p></div>
+            <div><h4>The hard part: the elbow</h4><p>To keep the forearm light, the elbow motor sits near the shoulder and drives the joint through a 2:1 AT5 timing belt, which also doubles the elbow torque. The pulley has to carry the forearm's weight and the full elbow torque, so I enlarged the upper-arm tube from Ø60 to Ø80 mm to fit the belt and pulley inside.</p></div>
+            <div><h4>Build</h4><p>Carbon-fibre links with CNC-machined aluminium joints, mostly 3D-printed parts and some machined in-house. Analytical sizing and FEM checked every load path; the elbow fork deflects less than 0.032 mm.</p></div>
+            <div><h4>Result</h4><p>The arm runs on ROS 2, with ros2_control over CAN, MoveIt2 planning and Gazebo Harmonic simulation. It can be placed freely anywhere in its workspace, and it can be taught by hand: the paths replayed at the top of this page were recorded by moving the real arm.</p></div>
+            <div><h4>Next</h4><ul><li>Crossed-roller bearings in the joints, to carry the axial loads and moments in a lighter, more compact package.</li><li>An intuitive control interface so anyone can drive the arm. I'm building it now.</li><li>Imitation learning on the arm.</li></ul></div>
+          </div>
+        </details>
+      </div>
+      <div>
+        <figure class="clip">
+          <video src="media/ax6-demo.mp4" poster="media/ax6-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Open AX-6 demo: goal set in RViz, real arm follows"></video>
+          <figcaption class="cap">A goal set in RViz; the real arm follows through MoveIt2 and ros2_control over CAN.</figcaption>
+        </figure>
+        <figure class="asm">
+          <img src="media/ax6-assembly.jpg" alt="Machined aluminium parts laid out on the bench while an actuator is fitted by hand" loading="lazy">
+          <figcaption class="cap">Assembly day: every machined part on the bench before the build.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- MINA -->
+    <article class="project flip" id="mina">
+      <div class="text">
+        <div class="kicker">EPFL AI Team · Sapiens project · since Feb 2026 · project lead, 12 people</div>
+        <h3 class="title">MINA humanoid</h3>
+        <p class="summary">MINA is the humanoid of our Sapiens project, built to learn physical AI on a highly unstable system. I joined as mechatronics engineer and now lead the project. In November 2026 she walked on her own for the first time.</p>
+        <dl class="specs">
+          <div><dt>Based on</dt><dd>Berkeley Humanoid Lite</dd></div>
+          <div><dt>My redesign</dt><dd>+10 cm height</dd></div>
+          <div><dt>Control</dt><dd>RL policy</dd></div>
+          <div><dt>Team</dt><dd>12 students</dd></div>
+        </dl>
+        <details>
+          <summary>Read the case study</summary>
+          <div class="case">
+            <div><h4>The goal</h4><p>Build a humanoid on the open Berkeley Humanoid Lite design, deploy reinforcement-learning policies on real hardware, and get to a robot that combines Nav2 navigation with learned locomotion and grasping: bringing tools to the table and putting them back on the shelves.</p></div>
+            <div><h4>What I built</h4><ul><li>Assembled every actuator and the full structure.</li><li>Rotated the shoulders, making MINA 10 cm taller with better proportions.</li><li>Rebuilt the URDF and cleaned it into a symmetric model that no longer drifts in simulation.</li><li>Added passive joints in series with each actuator to model their backlash, so training sees the real robot's play.</li></ul></div>
+            <div><h4>Ten falls, then a walk</h4><p>Getting the policy from simulation onto the robot took ten attempts. What made it work: a careful IMU calibration and better IMU processing, the URDF fixes, retraining with the backlash model, and rebuilt joints with less friction and little play. Alex, our ML engineer, trained the walking policy.</p>
+            <video src="media/mina-ten-falls.mp4" poster="media/mina-ten-falls-poster.jpg" controls playsinline preload="none" aria-label="MINA's ten falls and first walk, with sound"></video></div>
+            <div><h4>Leading the project</h4><p>Since August 2026 I lead Sapiens: I recruited the new team, set the goals for the coming semesters and built a good working relationship with the school.</p></div>
+            <div><h4>Next</h4><p>Robust walking over longer distances, arm movement and grasping through teleoperation, and first steps in imitation learning.</p></div>
+          </div>
+        </details>
+      </div>
+      <div>
+        <figure class="clip">
+          <video src="media/mina-walking.mp4" poster="media/mina-walking-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MINA walking on her own, November 2026"></video>
+          <figcaption class="cap">MINA walking on her own, November 2026.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- HAND -->
+    <article class="project" id="hand">
+      <div class="text">
+        <div class="kicker">MINA humanoid · EPFL AI Team · 2026 · designed from scratch</div>
+        <h3 class="title">16-DoF hand</h3>
+        <p class="summary">MINA's hand: small, light and low-cost, for learned grasping and dexterous moves. Each finger link carries its own servo gearbox. Try it with your own hand.</p>
+        <dl class="specs">
+          <div><dt>Degrees of freedom</dt><dd>16</dd></div>
+          <div><dt>Envelope</dt><dd>150 × 155 mm</dd></div>
+          <div><dt>Actuation</dt><dd>SG90 micro-servos</dd></div>
+          <div><dt>Demo control</dt><dd>MediaPipe mirror</dd></div>
+        </dl>
+        <details>
+          <summary>Read the case study</summary>
+          <div class="case">
+            <div><h4>The goal</h4><p>A hand small and light enough to mount on MINA, cheap enough to build several, and with enough joints for RL grasping and dexterous moves: a four-joint thumb and three fingers, each with a sideways joint and three bending joints.</p></div>
+            <div><h4>The mechanism</h4><p>Each joint is driven by an SG90 micro-servo. I remove the servo's plastic case and fit its gearbox directly inside the housing of a finger link, so the last gear is exposed and drives the next link. The actuators become the structure, which keeps the hand compact.</p></div>
+            <div><h4>The mirror</h4><p>A MediaPipe controller tracks a person's hand on camera and copies it joint by joint. We use it for interactive demos and to show the hand at events. The version on this page runs the same idea in your browser.</p></div>
+            <div><h4>Next</h4><ul><li>MG90 metal-gear servos and brass finger gears for robustness; this version is being built.</li><li>Touch sensors in the fingertips.</li><li>Closed-loop position control by reading each servo's potentiometer, and current sensing for a rough torque estimate.</li></ul></div>
+          </div>
+        </details>
+      </div>
+      <div>
+        <figure class="hand3d" aria-label="Interactive 3D model of the 16-DoF hand">
+          <div class="hand-stage"><p class="hand-fallback">The 3D hand loads when you scroll here.</p><video playsinline muted aria-label="Your camera, used only in this browser"></video></div>
+          <figcaption>
+            <div class="ax6-row"><span class="hand-gestures" role="group" aria-label="Gestures"><button type="button" data-g="open">Open</button><button type="button" data-g="fist">Fist</button><button type="button" data-g="point">Point</button><button type="button" data-g="pinch">Pinch</button><button type="button" data-g="shaka">Shaka</button></span><button type="button" class="hand-cam" aria-pressed="false">Mirror my hand</button></div>
+            <p class="hand-status" aria-live="polite"></p>
+            <p class="hint">The mirror runs hand tracking in your browser. No video leaves your device.</p>
+          </figcaption>
+        </figure>
+        <figure class="clip" style="margin-top:28px">
+          <video src="media/hand-mirror.mp4" poster="media/hand-mirror-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="The real hand on the bench copying a human hand"></video>
+          <figcaption class="cap">The real hand on the bench, copying my hand through the MediaPipe controller.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </main>
+
+  <section id="path" aria-labelledby="path-h">
+    <div class="sec-head"><h2 id="path-h">Path</h2><p>From a polymechanic apprenticeship to robotics at EPFL: I design parts I can machine, assemble and test myself.</p></div>
+    <div class="path">
+      <ol class="timeline" reversed>
+        <li><time>2026 –</time><div><b>EPFL AI Team</b><span>Project lead of Sapiens (MINA) since Aug 2026; robotics track lead (~25 members) from spring 2027.</span></div></li>
+        <li><time>2026 –</time><div><b>MSc Mechanical Engineering, EPFL</b><span>After a BSc at EPFL, 2023–2026.</span></div></li>
+        <li><time>Summer 2026</time><div><b>Coprod · mechanical design intern</b><span>Designed a hollow-shaft quasi-direct-drive actuator and built a sensor test bench.</span></div></li>
+        <li><time>2024 –</time><div><b>REHAssist lab, EPFL · student assistant</b><span>Exoskeleton assembly and wiring, actuator characterisation, a dual 6-DoF haptic system, Open AX-6.</span></div></li>
+        <li><time>2023 – 2025</time><div><b>Gruyère Space Program</b><span>Structural manufacturing, engine test procedures, VTVL flight campaign.</span></div></li>
+        <li><time>Part-time</time><div><b>Valprécision SA and MGTech · polymechanic</b><span>5-axis CNC on castings up to 2 t, and watch gears and micro-parts from 0.5 mm.</span></div></li>
+        <li><time>2021 – 2023</time><div><b>Technical baccalaureate and EPFL preparatory year</b><span>EPTM Sion, then the CMS at EPFL.</span></div></li>
+        <li><time>2017 – 2021</time><div><b>Polymechanic apprenticeship (CFC)</b><span>Swiss Air Force Training Center, Sion: precision machining, maintenance, electro-pneumatics.</span></div></li>
+      </ol>
+      <div class="kit">
+        <div><h3>Design</h3><p>Inventor, SolidWorks, CATIA V5, Fusion 360, Abaqus FEM, technical drawing.</p></div>
+        <div><h3>Make</h3><p>5-axis CNC milling and turning, G-code on Sinumerik, Heidenhain and Mazatrol, 3D printing, carbon and glass-fibre layup, welding, soldering.</p></div>
+        <div><h3>Robot software</h3><p>ROS 2, ros2_control, MoveIt2, URDF, Gazebo, CAN, MediaPipe.</p></div>
+        <div><h3>Code</h3><p>Python, C, C++, MATLAB, LabVIEW, Git.</p></div>
+        <div><h3>Languages</h3><p>French (native), English (fluent), German (B2).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="also" id="also" aria-labelledby="also-h">
+    <div class="sec-head"><h2 id="also-h">Also built</h2></div>
+    <div class="minor">
+      <div class="steam">
+        <video src="media/steam-engine.mp4" poster="media/steam-engine-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="The steam engine running"></video>
+        <div>
+          <h3>Steam engine, 2018</h3>
+          <p>My first full machine: drawn in AutoCAD, then machined and assembled myself. Aluminium frame, brass cylinder and flywheel.</p>
+          <img src="media/steam-engine-drawing.png" alt="AutoCAD drawing of the steam engine parts: flywheel, connecting rods, cylinder and assembly" loading="lazy">
+        </div>
+      </div>
+      <ul>
+        <li><b><a class="ext" href="https://gruyerespaceprogram.ch/index.html" target="_blank" rel="noopener">Gruyère Space Program</a></b><span>2023–2025 · structural manufacturing, engine test procedures and the flight campaign of Colibri, a liquid-propellant VTVL hopper that flew to 105 m and landed back on its pad in 2024</span></li>
+        <li><b>Raspberry-harvesting gripper</b><span>Tendon-driven soft gripper with integrated electronics and computer vision, for a course project (5.75 / 6)</span></li>
+        <li><b>Hollow-shaft QDD actuator</b><span>Designed at Coprod with its sensor test bench; supplier quotes prepared for manufacturing</span></li>
+        <li><b>Hydrofoil, para-wing, two motorcycles</b><span>Carbon layup and restorations, built at home</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let's build a robot together.</h2>
+    <a class="big" href="mailto:tristan.carron@epfl.ch">tristan.carron@epfl.ch</a>
+    <p class="avail"><i aria-hidden="true"></i>Available for a robotics internship · 5 July – 5 September 2027</p>
+    <div class="actions"><a class="btn solid" href="cv/Tristan-Carron-CV.pdf" download>Download CV</a></div>
+  </section>
+
+  <footer><span>© 2026 Tristan Carron</span><span>3D models from my own URDFs, drawn with three.js</span></footer>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/examples/jsm/":"./vendor/three/jsm/"}}</script>
+<script type="module">
+import { mountAX6 } from './robot/viewer.js';
+mountAX6(document.getElementById('ax6')).catch(e => { console.error(e); document.querySelector('.ax6-fallback').textContent = 'The 3D model could not load in this browser.'; });
+// the hand (≈9 MB of meshes) loads only when its section comes near
+const handEl = document.querySelector('.hand3d');
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return; io.disconnect();
+  handEl.querySelector('.hand-fallback').textContent = 'Loading the hand…';
+  import('./hand/hand.js').then(m => m.mountHand(handEl)).catch(err => { console.error(err); handEl.querySelector('.hand-fallback').textContent = 'The 3D hand could not load in this browser.'; });
+}, { rootMargin: '400px' }).observe(handEl);
+</script>
+<script>
+const hdr = document.querySelector('header.top');
+addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
+</script>
+</body>
+</html>

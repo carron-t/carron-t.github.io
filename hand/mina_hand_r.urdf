@@ -1,0 +1,269 @@
+<?xml version="1.0" ?>
+<robot name="Hand_R">
+
+<link name="base_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Thumb_1_R_1">
+  <visual>
+    <origin xyz="0.030794 -0.046849 0.009" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Thumb_1_R_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="phalange_1_R_1">
+  <visual>
+    <origin xyz="0.03651 -0.035342 0.007" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/phalange_1_R_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_R_1">
+  <visual>
+    <origin xyz="0.060176 -0.04373 -0.00115" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_R_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_3_R_1">
+  <visual>
+    <origin xyz="0.077968 -0.057988 -0.00115" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_3_R_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="phalange_1_L_1">
+  <visual>
+    <origin xyz="0.039718 -0.070254 0.011" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/phalange_1_L_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_L_1">
+  <visual>
+    <origin xyz="0.030931 -0.093776 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_L_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_L_2">
+  <visual>
+    <origin xyz="0.030417 -0.116571 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_L_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_3_L_1">
+  <visual>
+    <origin xyz="0.029903 -0.139365 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_3_L_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="phalange_1_L_3">
+  <visual>
+    <origin xyz="0.001718 -0.075989 0.011" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/phalange_1_L_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_L_5">
+  <visual>
+    <origin xyz="-0.007069 -0.099511 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_L_5.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_L_6">
+  <visual>
+    <origin xyz="-0.007583 -0.122306 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_L_6.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_3_L_3">
+  <visual>
+    <origin xyz="-0.008097 -0.1451 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_3_L_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="phalange_1_L_2">
+  <visual>
+    <origin xyz="-0.034282 -0.067145 0.011" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/phalange_1_L_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_L_4">
+  <visual>
+    <origin xyz="-0.043069 -0.090667 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_L_4.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_2_L_3">
+  <visual>
+    <origin xyz="-0.043583 -0.113461 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_2_L_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<link name="Phalange_3_L_2">
+  <visual>
+    <origin xyz="-0.044097 -0.136256 0.00285" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Hand_R_description/meshes/Phalange_3_L_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    </visual>
+  </link>
+
+<joint name="j1" type="continuous">
+  <origin xyz="-0.030794 0.046849 -0.009" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Thumb_1_R_1"/>
+  <axis xyz="-0.766044 0.642788 -0.0"/>
+</joint>
+
+<joint name="j2" type="continuous">
+  <origin xyz="-0.005716 -0.011507 0.002" rpy="0 0 0"/>
+  <parent link="Thumb_1_R_1"/>
+  <child link="phalange_1_R_1"/>
+  <axis xyz="-0.0 0.0 1.0"/>
+</joint>
+
+<joint name="j3" type="continuous">
+  <origin xyz="-0.023666 0.008388 0.00815" rpy="0 0 0"/>
+  <parent link="phalange_1_R_1"/>
+  <child link="Phalange_2_R_1"/>
+  <axis xyz="-0.621923 -0.783079 0.0"/>
+</joint>
+
+<joint name="j4" type="continuous">
+  <origin xyz="-0.017792 0.014258 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_R_1"/>
+  <child link="Phalange_3_R_1"/>
+  <axis xyz="-0.621923 -0.783079 0.0"/>
+</joint>
+
+<joint name="j5" type="continuous">
+  <origin xyz="-0.039718 0.070254 -0.011" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="phalange_1_L_1"/>
+  <axis xyz="-0.0 0.0 1.0"/>
+</joint>
+
+<joint name="j6" type="continuous">
+  <origin xyz="0.008787 0.023522 0.00815" rpy="0 0 0"/>
+  <parent link="phalange_1_L_1"/>
+  <child link="Phalange_2_L_1"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j7" type="continuous">
+  <origin xyz="0.000514 0.022795 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_L_1"/>
+  <child link="Phalange_2_L_2"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j8" type="continuous">
+  <origin xyz="0.000514 0.022794 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_L_2"/>
+  <child link="Phalange_3_L_1"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j9" type="continuous">
+  <origin xyz="-0.001718 0.075989 -0.011" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="phalange_1_L_3"/>
+  <axis xyz="-0.0 0.0 1.0"/>
+</joint>
+
+<joint name="j10" type="continuous">
+  <origin xyz="0.008787 0.023522 0.00815" rpy="0 0 0"/>
+  <parent link="phalange_1_L_3"/>
+  <child link="Phalange_2_L_5"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j11" type="continuous">
+  <origin xyz="0.000514 0.022795 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_L_5"/>
+  <child link="Phalange_2_L_6"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j12" type="continuous">
+  <origin xyz="0.000514 0.022794 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_L_6"/>
+  <child link="Phalange_3_L_3"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j13" type="continuous">
+  <origin xyz="0.034282 0.067145 -0.011" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="phalange_1_L_2"/>
+  <axis xyz="-0.0 0.0 1.0"/>
+</joint>
+
+<joint name="j14" type="continuous">
+  <origin xyz="0.008787 0.023522 0.00815" rpy="0 0 0"/>
+  <parent link="phalange_1_L_2"/>
+  <child link="Phalange_2_L_4"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j15" type="continuous">
+  <origin xyz="0.000514 0.022794 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_L_4"/>
+  <child link="Phalange_2_L_3"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+<joint name="j16" type="continuous">
+  <origin xyz="0.000514 0.022795 0.0" rpy="0 0 0"/>
+  <parent link="Phalange_2_L_3"/>
+  <child link="Phalange_3_L_2"/>
+  <axis xyz="-0.999637 0.026933 -0.0"/>
+</joint>
+
+</robot>

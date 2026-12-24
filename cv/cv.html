@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tristan Carron · CV</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1F1C18;--graphite:#5E574D;--rule:#BFB3A0;--blued:#2D4A86;--serif:'Bodoni Moda',serif;--sans:'Instrument Sans',sans-serif}
+html,body{width:210mm;height:297mm}
+body{font-family:var(--sans);font-size:9.6pt;line-height:1.38;color:var(--ink);padding:13mm 15mm 11mm;background:#fff}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:5mm}
+h1{font-family:var(--serif);font-weight:500;font-size:30pt;line-height:.9;letter-spacing:-.01em}
+h1 em{font-weight:400}
+.contact{text-align:right;font-size:9pt;color:var(--graphite);line-height:1.5}
+.contact b{color:var(--ink);font-weight:500}
+.avail{margin-top:4mm;font-size:9.6pt}
+.avail::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blued);margin-right:7px;vertical-align:1px}
+.profile{margin-top:3mm;color:#3b362f;max-width:175mm}
+section{margin-top:5mm}
+h2{font-family:var(--serif);font-weight:500;font-size:13.5pt;border-bottom:1px solid var(--rule);padding-bottom:1.2mm;margin-bottom:2.4mm}
+.item{display:grid;grid-template-columns:23mm 1fr;gap:4mm;margin-bottom:2.4mm;break-inside:avoid}
+.item time{color:var(--graphite);font-variant-numeric:tabular-nums}
+.item b{font-weight:600}
+.item .role{color:var(--graphite)}
+ul{padding-left:3.6mm;margin-top:.6mm}
+li{margin:.3mm 0}
+.skills{display:grid;grid-template-columns:23mm 1fr;gap:1.2mm 4mm}
+.skills dt{color:var(--graphite)}
+</style></head>
+<body>
+<header>
+  <h1>Tristan <em>Carron</em></h1>
+  <div class="contact"><b>tristan.carron@epfl.ch</b><br>MSc Mechanical Engineering, EPFL<br>Polymechanic CFC · French, English, German B2</div>
+</header>
+<p class="avail">Available for a robotics internship · 5 July – 5 September 2027</p>
+<p class="profile">Mechanical engineering student at EPFL and certified polymechanic. I take robotic hardware from CAD to a working machine: I lead MINA, the EPFL AI Team's humanoid, and led the mechanical design of Open AX-6, a 6&#8209;DoF open-source arm.</p>
+
+<section>
+  <h2>Robotics projects</h2>
+  <div class="item"><time>Feb 2026 –</time><div><b>MINA humanoid (Berkeley Humanoid Lite base), EPFL AI Team</b> <span class="role">· Project lead (12 people) since Aug 2026; Robotics Track Lead (~25) from spring 2027</span>
+    <ul><li>Built all actuators and the structure; rotated the shoulders for +10 cm height.</li>
+    <li>Cleaned the URDF into a symmetric, drift-free model and modelled actuator backlash for RL training; MINA now walks (Nov 2026).</li></ul></div></div>
+  <div class="item"><time>Spring 2026</time><div><b>Open AX-6, 6-DoF open-source arm</b> <span class="role">· REHAssist lab, mechanical lead, team of 3</span>
+    <ul><li>Owned the mechanics end to end: CAD, drawings, BOM, assembly, wiring, URDF, tests. 8 kg arm for 2.2 kg, 600–800 mm reach.</li>
+    <li>Belt-driven elbow (2:1 AT5) for low distal inertia; FEM deflection &lt; 0.032 mm. ROS 2, ros2_control over CAN, MoveIt2.</li></ul></div></div>
+  <div class="item"><time>2026 –</time><div><b>16-DoF robotic hand for MINA</b> <span class="role">· designed from scratch, first prototype</span>
+    <ul><li>SG90 gearboxes housed inside the finger links, each driving the next link; MediaPipe mirror control for demos.</li></ul></div></div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="item"><time>Summer 2026</time><div><b>Coprod</b> <span class="role">· Mechanical design intern, 2 months</span>
+    <ul><li>Designed a hollow-shaft quasi-direct-drive actuator in CAD, built a sensor test bench and prepared supplier quotes.</li></ul></div></div>
+  <div class="item"><time>2024 –</time><div><b>REHAssist lab, EPFL</b> <span class="role">· Student assistant</span>
+    <ul><li>Exoskeleton assembly and wiring, actuator and sensor characterisation; design of a 4-DoF teleoperation robot and a dual 6-DoF haptic system.</li></ul></div></div>
+  <div class="item"><time>2023 – 2025</time><div><b>Gruyère Space Program</b> 
+    <span class="role">· structures, engine tests, Colibri VTVL flight campaign</span></div></div>
+  <div class="item"><time>Part-time</time><div><b>Valprécision SA and MGTech Sàrl</b> <span class="role">· Polymechanic</span>
+    <ul><li>5-axis CNC machining of 50–2000 kg castings, G-code optimisation and machine maintenance; watch gears and micro-parts from 0.5 mm.</li></ul></div></div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item"><time>2023 –</time><div><b>EPFL</b>, MSc Mechanical Engineering (2026 –), BSc (2023 – 2026)</div></div>
+  <div class="item"><time>2017 – 2023</time><div><b>Polymechanic CFC</b>, Swiss Air Force Training Center (2017 – 2021); technical baccalaureate, EPTM; EPFL preparatory year</div></div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Design</dt><dd>Inventor, SolidWorks, CATIA V5, Fusion 360, AutoCAD, Abaqus FEM</dd>
+    <dt>Make</dt><dd>5-axis CNC milling and turning, G-code (Sinumerik, Heidenhain, Mazatrol), 3D printing, composite layup, welding, soldering</dd>
+    <dt>Robotics</dt><dd>ROS 2, ros2_control, MoveIt2, URDF, Gazebo, CAN, MediaPipe</dd>
+    <dt>Code</dt><dd>Python, C, C++, MATLAB, LabVIEW, Git · French (native), English (fluent), German (B2)</dd>
+  </dl>
+</section>
+</body></html>
